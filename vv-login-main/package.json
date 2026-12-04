@@ -1,0 +1,17 @@
+{
+  "name": "vv-login",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "bun --watch backend/server.ts",
+    "dev:frontend": "bun run --filter @vv-login/frontend dev",
+    "start:backend": "bun backend/server.ts",
+    "build": "bun run --filter @vv-login/frontend build",
+    "typecheck:backend": "bun run --filter @vv-login/backend typecheck",
+    "typecheck:frontend": "bun run --filter @vv-login/frontend typecheck"
+  }
+}
