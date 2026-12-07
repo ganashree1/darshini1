@@ -7,6 +7,7 @@
     "frontend"
   ],
   "scripts": {
+    "start": "bun backend/server.ts",
     "dev:backend": "bun --watch backend/server.ts",
     "dev:frontend": "bun run --filter @vv-login/frontend dev",
     "start:backend": "bun backend/server.ts",

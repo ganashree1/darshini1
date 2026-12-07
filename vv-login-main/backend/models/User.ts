@@ -5,12 +5,17 @@
 // ------------------------------------------------------------
 
 import mongoose, { Schema } from "mongoose";
+import type { UserRole } from "../../shared/types";
 
 // 1. A TypeScript interface: the shape of a user in our code
 export interface IUser {
   name: string;
   email: string;
   dept: string;
+  usn?: string;
+  semester?: number;
+  role: UserRole;
+  active: boolean;
   phone?: string;
   password: string; // this is the HASH, never the real password
   profileImage?: string;
@@ -39,11 +44,34 @@ const userSchema = new Schema<IUser>(
       required: true,
       trim: true,
     },
-     phone: {
-       type: String,
-       required: false,
-       trim: true,
-     },
+    usn: {
+      type: String,
+      trim: true,
+      uppercase: true,
+      unique: true,
+      sparse: true,
+    },
+    semester: {
+      type: Number,
+      min: 1,
+      max: 12,
+    },
+    role: {
+      type: String,
+      enum: ["student", "admin"],
+      default: "student",
+      required: true,
+    },
+    active: {
+      type: Boolean,
+      default: true,
+      required: true,
+    },
+    phone: {
+      type: String,
+      required: false,
+      trim: true,
+    },
     password: {
       type: String,
       required: true,

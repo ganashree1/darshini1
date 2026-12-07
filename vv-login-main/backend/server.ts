@@ -1,12 +1,20 @@
 import express from "express";
 import mongoose from "mongoose";
 
+import adminRoutes from "./routes/admin";
 import authRoutes from "./routes/auth";
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(process.env.PORT) || 3001;
 
 app.use(express.json({ limit: "3mb" }));
+
+app.get("/", (_req, res) => {
+  res.json({
+    message: "VV Login API is running.",
+    frontend: "Start the frontend with `bun run dev:frontend` and open http://localhost:5173.",
+  });
+});
 
 const frontendOrigin = process.env.FRONTEND_ORIGIN;
 app.use((req, res, next) => {
@@ -24,12 +32,18 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use("/api/admin", adminRoutes);
 app.use("/api", authRoutes);
 
 const mongoUri = process.env.MONGODB_URI;
 
 if (!mongoUri) {
   console.error("❌ MONGODB_URI is missing. Did you create the .env file? (see README Step 5)");
+  process.exit(1);
+}
+
+if (!process.env.JWT_SECRET || Buffer.byteLength(process.env.JWT_SECRET) < 32) {
+  console.error("❌ JWT_SECRET must be set to a random secret of at least 32 bytes.");
   process.exit(1);
 }
 
