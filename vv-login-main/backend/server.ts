@@ -12,7 +12,7 @@ app.use(express.json({ limit: "3mb" }));
 app.get("/", (_req, res) => {
   res.json({
     message: "VV Login API is running.",
-    frontend: "Start the frontend with `bun run dev:frontend` and open http://localhost:5173.",
+    frontend: "Start the frontend with `bun run dev:frontend` and open http:// darshini.duckdns.org:5173.",
   });
 });
 
@@ -51,7 +51,7 @@ try {
   await mongoose.connect(mongoUri);
   console.log("✅ Connected to MongoDB Atlas");
   app.listen(PORT, () => {
-    console.log(`🚀 VV Login API is running at http://localhost:${PORT}`);
+    console.log(`🚀 VV Login API is running at http:// darshini.duckdns.org:${PORT}`);
   });
 } catch (err) {
   const message = err instanceof Error ? err.message : String(err);
